@@ -60,6 +60,19 @@ er den Fang nicht mehr erzwingen. Sie können selbst jagen; weiter unten folgen 
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/fangen-rundweg-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Jäger verfolgt einen Flüchtigen, beide sehen einander. Ohne Rundweg, also ohne einen Ring, auf dem man wieder am Anfang ankommt, gewinnt der Jäger: Er geht immer auf den Flüchtigen zu, und der Teil des Netzes, in den der Jäger dabei hineinläuft und in dem der Flüchtige sitzt, wird immer kleiner. Führt aber ein Weg rundherum, wie um einen Häuserblock mit vier Ecken, kann der Flüchtige dem Jäger stets gegenüber bleiben: Nach jedem Schritt des Jägers ist die neue Gegenecke höchstens einen Schritt entfernt.
+
+Das gilt, solange beide sich abwechseln, gleich schnell sind und der Flüchtige keinen Fehler macht. Und nur für ein Netz mit genau einem solchen Rundweg: Bei vielen Querverbindungen kann ein Jäger auch wieder reichen.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/fangen-rundweg-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert das Fangspiel", expanded=True):
     st.markdown(
         """
@@ -196,6 +209,7 @@ with st.expander("🧮 Alle Stellungen dieses Stadtplans"):
     st.caption(f"Spalten: Station des Flüchtigen. Fangbar sind {fangbar} von {alle} Stellungen mit dem Jäger am Zug und dem Flüchtigen auf einer anderen Station.")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/fangen-rundweg-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
 **Lesehilfe.** Gegeben ist der Stadtplan als Graph; gesucht ist die Fangzeit für jede Stellung und die kleinste Fangzeit über alle Startstationen des Jägers.
@@ -207,6 +221,12 @@ with st.expander("📐 Mathematische Formulierung"):
 | $T(c, r)$ | Runden bis zum Fang bei bestem Spiel, Jäger am Zug; $\infty$ heißt nicht zu erzwingen |
 | $T^\ast$ | Fangzeit beim besten Start |
 
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/fangen-rundweg-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
+    st.markdown(
+        r"""
 **Gleichung.** $T(c, c) = 0$, und für $c \neq r$
 
 $$T(c, r) = \min_{c' \in N[c]} \begin{cases} 1 & \text{falls } c' = r \\ 1 + \max_{r' \in N[r] \setminus \{c'\}} T(c', r') & \text{sonst} \end{cases}$$
